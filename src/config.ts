@@ -71,6 +71,12 @@ function normZone(z: ZoneConfig | string): Zone {
   return clean({ floor: str(z.floor), room: str(z.room), icon: z.icon, sensor: z.sensor });
 }
 
+/** Repères de bornes : tableau ou texte séparé par des virgules/espaces ; vide → undefined (ordre par défaut). */
+function normTerminals(v: string[] | string | undefined): string[] | undefined {
+  const a = (Array.isArray(v) ? v : typeof v === 'string' ? v.split(/[,;\s]+/) : []).map((x) => String(x).trim()).filter(Boolean).slice(0, 6);
+  return a.length ? a : undefined;
+}
+
 function normModule(raw: ModuleConfig, row: { phases: string[]; id: string }, i: number, idx: Index): Module {
   let m: ModuleConfig = { ...raw };
   if (raw.circuit !== undefined && idx.circuits.has(String(raw.circuit))) {
@@ -98,6 +104,7 @@ function normModule(raw: ModuleConfig, row: { phases: string[]; id: string }, i:
     cls: str(m.class), curve: str(m.curve), usage, icon: m.icon, accent: m.accent, phases,
     sensor: m.sensor, current_sensor: m.current_sensor, voltage_sensor: m.voltage_sensor,
     state_entity: m.state_entity, max_w: m.max_w !== undefined ? Number(m.max_w) : undefined,
+    terminals: normTerminals(m.terminals),
     zones: (m.zones ?? []).map(normZone), note: str(m.note), output: str(m.output), section: str(m.section),
   };
 }

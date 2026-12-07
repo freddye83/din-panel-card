@@ -29,6 +29,14 @@ assert.equal(q(el, '.tap').length, 1 + 1, 'rangée commençant par un disjoncteu
   assert.equal(sp[2].querySelectorAll('.term.top i').length, 2, '1 pôle : 2 vis, la première = N');
   assert.equal(sp[2].querySelector('.term.top b').textContent, 'N');
   for (const m of sp) assert.equal(m.querySelectorAll('.term.bot i').length, 1, 'une seule vis en bas (terre)');
+  // option terminals (1.31) : ordre libre PE, L, N (tableau ou texte), un carré par borne ; défaut inchangé sans l'option
+  const e2t = await mk({ type: 'x', panels: [{ id: 'a', rows: [{ id: 'r', modules: [{ type: 'surge', id: 'T1', poles: 3, terminals: ['PE', 'L', 'N'] }, { type: 'surge', id: 'T2', poles: 2, terminals: 'pe, l, n' }, { type: 'surge', id: 'T3', poles: 3 }] }] }] });
+  const st = q(e2t, '.t-surge');
+  assert.deepEqual([...st[0].querySelectorAll('.term.top b')].map((b) => b.textContent), ['PE', 'L', 'N'], 'terminals : PE L N');
+  assert.equal(st[0].querySelectorAll('.zspd.sq').length, 3, 'terminals : 3 carrés');
+  assert.deepEqual([...st[1].querySelectorAll('.term.top b')].map((b) => b.textContent), ['pe', 'l', 'n'], 'terminals texte');
+  assert.deepEqual([...st[2].querySelectorAll('.term.top b')].map((b) => b.textContent), ['L1', 'L2', 'L3'], 'sans terminals : défaut inchangé');
+  assert.equal(st[0].querySelectorAll('.term.bot i').length, 1, 'terminals : toujours une vis en bas');
 }
 assert.ok(q(el, '.trunk').length === 1);
 

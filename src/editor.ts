@@ -5,7 +5,7 @@ import type { CardConfig, Lang, ModuleConfig, PanelConfig, RowConfig, ZoneConfig
 import { t } from './utils/i18n';
 
 const TYPES = ['differential', 'breaker', 'contactor_daynight', 'contactor', 'relay', 'impulse', 'psu', 'surge', 'socket', 'switch_disconnector', 'meter', 'free', 'custom'];
-const MOD_KEYS = ['id', 'type', 'label', 'amp', 'poles', 'width', 'mA', 'class', 'curve', 'usage', 'phases', 'sensor', 'current_sensor', 'voltage_sensor', 'state_entity', 'icon', 'max_w', 'accent', 'output', 'section'];
+const MOD_KEYS = ['id', 'type', 'label', 'amp', 'poles', 'width', 'mA', 'class', 'curve', 'usage', 'phases', 'sensor', 'current_sensor', 'voltage_sensor', 'state_entity', 'icon', 'max_w', 'accent', 'output', 'section', 'terminals'];
 const PH = ['l1', 'l2', 'l3'];
 const num = (min: number, max: number) => ({ number: { min, max, mode: 'box' } });
 
@@ -125,6 +125,7 @@ class DinPanelCardEditor extends LitElement {
         { name: 'current_sensor', selector: { entity: { domain: 'sensor' } } },
         { name: 'voltage_sensor', selector: { entity: { domain: 'sensor' } } } ] },
       ...(type === 'psu' ? [{ name: 'output', selector: { text: {} } }] : []),
+      ...(type === 'surge' ? [{ name: 'terminals', selector: { text: {} } }] : []),
       { name: 'state_entity', selector: { entity: {} } },
       { name: 'section', selector: { text: {} } },
       { type: 'grid', name: '', schema: [ { name: 'icon', selector: { icon: {} } }, { name: 'max_w', selector: num(0, 100000) } ] },
@@ -134,7 +135,7 @@ class DinPanelCardEditor extends LitElement {
   private _patchModule(pi: number, ri: number, mi: number, v: Record<string, unknown>) {
     const p = this._panels(), m = p[pi].rows![ri].modules![mi] as Record<string, unknown>;
     for (const k of MOD_KEYS) {
-      const x = v[k];
+      const x = k === 'terminals' && typeof v[k] === 'string' ? (v[k] as string).split(/[,;\s]+/).filter(Boolean) : v[k];
       if (x === undefined || x === '' || x === null || (Array.isArray(x) && !x.length) || (typeof x === 'number' && Number.isNaN(x))) delete m[k]; else m[k] = x;
     }
     this._setPanels(p);
@@ -168,7 +169,7 @@ class DinPanelCardEditor extends LitElement {
       }}><summary><span>${t(L, `t_${type}`)} · ${m.id ?? ''} ${m.amp ? `${m.amp} A` : ''}</span>
         <button @click=${stop(() => move(-1))}>◀</button><button @click=${stop(() => move(1))}>▶</button>
         <button class="danger" @click=${stop(() => { const p = this._panels(); p[pi].rows![ri].modules!.splice(mi, 1); this._setPanels(p); })}>✕</button></summary>
-      ${open ? html`<ha-form .hass=${this.hass} .data=${m} .schema=${this._moduleSchema(type)} .computeLabel=${this._lbl}
+      ${open ? html`<ha-form .hass=${this.hass} .data=${Array.isArray(m.terminals) ? { ...m, terminals: m.terminals.join(', ') } : m} .schema=${this._moduleSchema(type)} .computeLabel=${this._lbl}
         @value-changed=${(e: CustomEvent) => this._patchModule(pi, ri, mi, e.detail.value)}></ha-form>
       <div class="note">${t(L, 'zones')}</div>${this._zones(pi, ri, mi, m)}` : nothing}
     </details>`;

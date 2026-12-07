@@ -76,6 +76,7 @@ const psu: Face = ({ mod: m, ctx }) => {
 
 /** Colonnes d'un parafoudre : 1-2 pôles = N + phase ; 3 pôles = L1 L2 L3 ; 4 pôles = N L1 L2 L3 (une vis et un carré par colonne). */
 export function surgeCols(m: Module): string[] {
+  if (m.terminals?.length) return m.terminals;
   const ph = (n: number) => Array.from({ length: n }, (_, i) => m.phases[i] ?? `L${i + 1}`);
   return m.poles >= 4 ? ['N', ...ph(3)] : m.poles === 3 ? ph(3) : ['N', m.phases[0] ?? 'L'];
 }

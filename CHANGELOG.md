@@ -2,6 +2,9 @@
 
 Chaque nouvelle version incrémente le numéro dans `package.json` (injecté dans le bundle et affiché dans la console du navigateur).
 
+## 1.31.0
+- Parafoudre : nouvelle option `terminals` (ex. `terminals: [PE, L, N]`) pour définir l'ordre et les repères des bornes du haut, avec un carré vert par borne. Sans cette option, l'affichage reste inchangé (N, L ou N L1 L2 L3 selon les pôles). Champ ajouté à l'éditeur visuel.
+
 ## 1.30.0
 - Nouvelle option `fit_width` (vue tableau) : réduit proportionnellement le tableau (zoom) pour que la rangée la plus large tienne dans la carte sans défilement, même dans une section étroite ; jamais agrandi au-delà de `module_width`, réduction limitée à 35 %. Désactivée par défaut.
 - Vue « sections » de Home Assistant : la carte occupe désormais toute la largeur de la section (`getGridOptions` : `columns: full`), y compris quand la section s'étend sur 2 ou 3 colonnes. Avant, elle était limitée à 12 colonnes de grille (une colonne de section).

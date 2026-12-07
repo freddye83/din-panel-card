@@ -28,6 +28,8 @@ export interface ModuleConfig {
   icon?: string;
   accent?: string;
   phases?: string[];
+  /** Parafoudre : repères des bornes du haut dans l'ordre (ex. `[PE, L, N]`) ; remplace N/L1/L2/L3. */
+  terminals?: string[] | string;
   sensor?: string;
   current_sensor?: string;
   voltage_sensor?: string;
@@ -73,7 +75,7 @@ export interface Zone { floor?: string; room?: string; icon?: string; sensor?: s
 export interface Module {
   id: string; type: ModuleType; label?: string; poles: number; width: number;
   amp?: number; mA?: number; cls?: string; curve?: string; usage: Usage;
-  icon?: string; accent?: string; phases: string[]; sensor?: string;
+  icon?: string; accent?: string; phases: string[]; terminals?: string[]; sensor?: string;
   current_sensor?: string; voltage_sensor?: string; state_entity?: string;
   max_w?: number; zones: Zone[]; note?: string; output?: string; section?: string; volts?: number;
   children?: Module[]; // pour un différentiel : modules qu'il protège
