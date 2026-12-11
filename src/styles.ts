@@ -137,6 +137,8 @@ export const cardStyles = css`
   .tip-h, .tip-z { display: flex; align-items: center; gap: 6px; }
   .tip-h { margin-bottom: 2px; } .tip-h b { font-size: 13px; } .tip-d { margin-left: auto; padding-left: 8px; color: var(--secondary-text-color); font-size: 11px; white-space: nowrap; }
   .tip-z { padding: 1px 0; }
+  .tip-n { display: flex; align-items: flex-start; gap: 6px; margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--divider-color, #ddd); font-style: italic; white-space: pre-line; }
+  .tip-n ha-icon { color: var(--secondary-text-color); }
   .face {
     --sh: inset 1px 0 0 rgba(255,255,255,.8), inset -1px 0 0 rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -3px 4px rgba(0,0,0,.12), 0 0 0 1px rgba(0,0,0,.28), 0 4px 6px rgba(0,0,0,.45);
     margin: 0 1px;

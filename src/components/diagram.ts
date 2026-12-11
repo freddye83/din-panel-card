@@ -291,7 +291,7 @@ export function renderDiagram(panels: Panel[], ctx: Ctx, o: DiagramOpts): Templa
   }
 
   const moduleLabel = (m: Module) => m.label;
-  const tipOf = (m: Module) => [m.label, m.id, m.amp !== undefined ? `${m.amp} A` : '', m.mA !== undefined ? `${m.mA} mA` : ''].filter(Boolean).join(' · ');
+  const tipOf = (m: Module) => [m.label, m.id, m.amp !== undefined ? `${m.amp} A` : '', m.mA !== undefined ? `${m.mA} mA` : ''].filter(Boolean).join(' · ') + (m.note ? `\n${m.note}` : '');
 
   function group(d: Module, row: Row, label: string | undefined, pk: string, boxId = d.id, childTaps?: (c: Module) => string[]) {
     const cy = y + RH / 2;

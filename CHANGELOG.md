@@ -2,6 +2,9 @@
 
 Chaque nouvelle version incrémente le numéro dans `package.json` (injecté dans le bundle et affiché dans la console du navigateur).
 
+## 1.32.0
+- Nouveau champ « Nota » (`note`) par module dans l'éditeur visuel (texte multiligne). Il n'apparaît pas sur le tableau : seulement dans l'infobulle au survol (vue tableau, sous les zones ; vue schéma, dans l'info-bulle de la ligne), ainsi que dans la fiche de détail et la recherche.
+
 ## 1.31.0
 - Parafoudre : nouvelle option `terminals` (ex. `terminals: [PE, L, N]`) pour définir l'ordre et les repères des bornes du haut, avec un carré vert par borne. Sans cette option, l'affichage reste inchangé (N, L ou N L1 L2 L3 selon les pôles). Champ ajouté à l'éditeur visuel.
 

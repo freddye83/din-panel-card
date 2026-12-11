@@ -25,13 +25,14 @@ function terminals(n: number, pos: 'top' | 'bot', neutral: boolean) {
 const ZONE_FALLBACK = 'mdi:map-marker-outline';
 
 /** Infobulle riche (icônes devant les textes) : module, puis la liste étage / pièce avec l'icône de chaque zone
- *  (icône de la zone, à défaut celle du disjoncteur). Positionnée en `fixed` pour ne pas être rognée par le défilement de la rangée. */
+ *  (icône de la zone, à défaut celle du disjoncteur), puis la `note` (visible uniquement au survol). Positionnée en `fixed` pour ne pas être rognée par le défilement de la rangée. */
 function tip(m: Module, title: string, icon: string | undefined): TemplateResult {
   const head = [m.amp !== undefined ? `${m.amp} A` : '', m.id !== title ? m.id : ''].filter(Boolean).join(' · ');
   const zones = m.zones.map((z) => ({ icon: z.icon ?? icon ?? ZONE_FALLBACK, text: [z.floor, z.room].filter(Boolean).join(' · ') })).filter((z) => z.text);
   return html`<div class="tip" role="tooltip">
     <div class="tip-h">${icon ? html`<ha-icon icon=${icon}></ha-icon>` : nothing}<b>${title}</b>${head ? html`<span class="tip-d">${head}</span>` : nothing}</div>
     ${zones.map((z) => html`<div class="tip-z"><ha-icon icon=${z.icon}></ha-icon><span>${z.text}</span></div>`)}
+    ${m.note ? html`<div class="tip-n"><ha-icon icon="mdi:note-text-outline"></ha-icon><span>${m.note}</span></div>` : nothing}
   </div>`;
 }
 

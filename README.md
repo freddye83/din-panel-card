@@ -173,7 +173,7 @@ In the diagram, the line of each differential reads **`[differential id]  row la
 | `zones` | list | `[]` | Places supplied by this circuit, see [zones](#zones). |
 | `icon` | `mdi:…` | by type / usage | Icon on the nameplate and in the diagram (also the default icon of its zones). |
 | `accent` | CSS colour | row accent / by usage | Colour of the device band, of the nameplate stripe and of the diagram box. |
-| `note` | string | none | Free text shown in the detail sheet. |
+| `note` | string | none | Free note ("Nota"), shown only in the hover tooltip (panel and diagram views) and in the detail sheet; also searchable. Editable in the visual editor. |
 
 #### Module types
 
@@ -252,7 +252,7 @@ npm run regress   # jsdom regression assertions (diagram, remembered view, langu
 
 Layout: `src/config.ts` (normalisation), `src/components/` (panel, row, module, details, `diagram.ts`, `modules/faces.ts` = look of each type), `src/editor.ts` (visual editor), `src/styles.ts`, `src/utils/`.
 
-Each new version bumps `version` in `package.json`; it is printed in the browser console on load. See [CHANGELOG.md](CHANGELOG.md) (in French). Current version: **1.31.0**.
+Each new version bumps `version` in `package.json`; it is printed in the browser console on load. See [CHANGELOG.md](CHANGELOG.md) (in French). Current version: **1.32.0**.
 
 ---
 
@@ -411,7 +411,7 @@ Dans le schéma, la ligne de chaque différentiel s'écrit **`[id du différenti
 | `zones` | liste | `[]` | Lieux alimentés par ce circuit, voir [zones](#zones-1). |
 | `icon` | `mdi:…` | selon type / usage | Icône de la plaquette et du schéma (c'est aussi l'icône par défaut de ses zones). |
 | `accent` | couleur CSS | accent de la rangée / selon l'usage | Couleur du bandeau de l'appareil, du liseré de la plaquette et de la boîte du schéma. |
-| `note` | texte | aucun | Texte libre affiché dans la fiche. |
+| `note` | texte | aucun | Nota libre, visible uniquement dans l'infobulle au survol (vues tableau et schéma) et dans la fiche ; pris en compte par la recherche. Modifiable dans l'éditeur visuel. |
 
 #### Types de modules
 
@@ -490,4 +490,4 @@ npm run regress   # assertions de non-régression jsdom (schéma, vue mémorisé
 
 Structure : `src/config.ts` (normalisation), `src/components/` (panel, row, module, détails, `diagram.ts`, `modules/faces.ts` = rendu de chaque type), `src/editor.ts` (éditeur visuel), `src/styles.ts`, `src/utils/`.
 
-Chaque nouvelle version incrémente `version` dans `package.json` ; elle est affichée dans la console du navigateur au chargement. Voir [CHANGELOG.md](CHANGELOG.md). Version actuelle : **1.31.0**.
+Chaque nouvelle version incrémente `version` dans `package.json` ; elle est affichée dans la console du navigateur au chargement. Voir [CHANGELOG.md](CHANGELOG.md). Version actuelle : **1.32.0**.

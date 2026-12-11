@@ -5,7 +5,7 @@ import type { CardConfig, Lang, ModuleConfig, PanelConfig, RowConfig, ZoneConfig
 import { t } from './utils/i18n';
 
 const TYPES = ['differential', 'breaker', 'contactor_daynight', 'contactor', 'relay', 'impulse', 'psu', 'surge', 'socket', 'switch_disconnector', 'meter', 'free', 'custom'];
-const MOD_KEYS = ['id', 'type', 'label', 'amp', 'poles', 'width', 'mA', 'class', 'curve', 'usage', 'phases', 'sensor', 'current_sensor', 'voltage_sensor', 'state_entity', 'icon', 'max_w', 'accent', 'output', 'section', 'terminals'];
+const MOD_KEYS = ['id', 'type', 'label', 'amp', 'poles', 'width', 'mA', 'class', 'curve', 'usage', 'phases', 'sensor', 'current_sensor', 'voltage_sensor', 'state_entity', 'icon', 'max_w', 'accent', 'output', 'section', 'terminals', 'note'];
 const PH = ['l1', 'l2', 'l3'];
 const num = (min: number, max: number) => ({ number: { min, max, mode: 'box' } });
 
@@ -128,6 +128,7 @@ class DinPanelCardEditor extends LitElement {
       ...(type === 'surge' ? [{ name: 'terminals', selector: { text: {} } }] : []),
       { name: 'state_entity', selector: { entity: {} } },
       { name: 'section', selector: { text: {} } },
+      { name: 'note', selector: { text: { multiline: true } } },
       { type: 'grid', name: '', schema: [ { name: 'icon', selector: { icon: {} } }, { name: 'max_w', selector: num(0, 100000) } ] },
     ];
   }
